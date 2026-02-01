@@ -1,0 +1,16 @@
+version: '3.8'
+services:
+    sbox_server:
+        build:
+            context: .
+        ports:
+            - "27015:27015"
+            - "27016:27016"
+        environment:
+            - SERVER_GAME_ARG=facepunch.walker garry.scenemap
+            - SERVER_HOSTNAME_ARG=My Dedicated Server
+            - SERVER_MOTD_ARG=Hello World!
+            - SERVER_ADDITIONAL_ARGS=""
+        volumes:
+            - /media/sbox-linux-server:/home/sboxserver
+        restart: unless-stopped
